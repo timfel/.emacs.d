@@ -40,60 +40,62 @@ them in case a server returns a terminator as ordinary response text."
         (substring response 0 position)
       response)))
 
-(defun gptel-fim ()
+(defun gptel-fim (&optional prefix)
   "Replace the active region, or insert at point, with a FIM completion."
-  (interactive)
-  (let* ((buffer (current-buffer))
-         (gap-start (copy-marker (if (use-region-p) (region-beginning) (point))))
-         (gap-end (copy-marker (if (use-region-p) (region-end) (point)) t))
-         (prefix (buffer-substring-no-properties (max (point-min) (- gap-start 1000)) gap-start))
-         (suffix (buffer-substring-no-properties gap-end (min (point-max) (+ gap-start 1000))))
-         (prompt (concat gptel-fim-prefix prefix
-                         gptel-fim-suffix suffix
-                         gptel-fim-middle))
-         ;; Do not add chat context, tools, reasoning, or instructions to a FIM prompt.
-         (gptel-use-context nil)
-         (gptel-use-tools nil)
-         (gptel-tools nil)
-         (gptel-include-reasoning nil)
-         (gptel-temperature 0.0)
-         (gptel-stream t)
-         (response-parts nil))
-    ;; Buffer streaming output so terminators split across chunks are removed.
-    (gptel-request
-        prompt
-      :buffer buffer
-      :position gap-start
-      :stream t
-      ;; This is a pattern on which actual FIM models are trained, but more generic models
-      ;; can also generally deal with this, so I put it in the system prompt
-      :system (concat "Perform fill in the middle (FIM) completion and NO extra output. "
-                      "`<|fim_prefix|>` is before the code, <|fim_suffix|> is where the "
-                      "cursor is, <|fim_middle|> is the end of the request.")
-      :callback (lambda (response info)
-                  (cond
-                   ((stringp response)
-                    (push response response-parts))
-                   ;; Reasoning arrives on the streaming callback even when
-                   ;; `gptel-include-reasoning' is nil.  It is metadata, not a
-                   ;; failed response, so leave the insertion markers intact.
-                   ((eq (car-safe response) 'reasoning))
-                   ((eq response t)
-                    (unwind-protect
-                        (when (buffer-live-p buffer)
-                          (with-current-buffer buffer
-                            (when (and (marker-position gap-start)
-                                       (marker-position gap-end))
-                              (save-excursion
-                                (goto-char gap-start)
-                                (delete-region gap-start gap-end)
-                                (insert (gptel-fim--strip-terminators
-                                         (apply #'concat (nreverse response-parts))))))))
+  (interactive "P")
+  (if prefix
+      (gptel-menu)
+    (let* ((buffer (current-buffer))
+           (gap-start (copy-marker (if (use-region-p) (region-beginning) (point))))
+           (gap-end (copy-marker (if (use-region-p) (region-end) (point)) t))
+           (prefix (buffer-substring-no-properties (max (point-min) (- gap-start 1000)) gap-start))
+           (suffix (buffer-substring-no-properties gap-end (min (point-max) (+ gap-start 1000))))
+           (prompt (concat gptel-fim-prefix prefix
+                           gptel-fim-suffix suffix
+                           gptel-fim-middle))
+           ;; Do not add chat context, tools, reasoning, or instructions to a FIM prompt.
+           (gptel-use-context nil)
+           (gptel-use-tools nil)
+           (gptel-tools nil)
+           (gptel-include-reasoning nil)
+           (gptel-temperature 0.0)
+           (gptel-stream t)
+           (response-parts nil))
+      ;; Buffer streaming output so terminators split across chunks are removed.
+      (gptel-request
+          prompt
+        :buffer buffer
+        :position gap-start
+        :stream t
+        ;; This is a pattern on which actual FIM models are trained, but more generic models
+        ;; can also generally deal with this, so I put it in the system prompt
+        :system (concat "Perform fill in the middle (FIM) completion and NO extra output. "
+                        "`<|fim_prefix|>` is before the code, <|fim_suffix|> is where the "
+                        "cursor is, <|fim_middle|> is the end of the request.")
+        :callback (lambda (response info)
+                    (cond
+                     ((stringp response)
+                      (push response response-parts))
+                     ;; Reasoning arrives on the streaming callback even when
+                     ;; `gptel-include-reasoning' is nil.  It is metadata, not a
+                     ;; failed response, so leave the insertion markers intact.
+                     ((eq (car-safe response) 'reasoning))
+                     ((eq response t)
+                      (unwind-protect
+                          (when (buffer-live-p buffer)
+                            (with-current-buffer buffer
+                              (when (and (marker-position gap-start)
+                                         (marker-position gap-end))
+                                (save-excursion
+                                  (goto-char gap-start)
+                                  (delete-region gap-start gap-end)
+                                  (insert (gptel-fim--strip-terminators
+                                           (apply #'concat (nreverse response-parts))))))))
+                        (set-marker gap-start nil)
+                        (set-marker gap-end nil)))
+                     (t
                       (set-marker gap-start nil)
-                      (set-marker gap-end nil)))
-                   (t
-                    (set-marker gap-start nil)
-                    (set-marker gap-end nil)
-                    (message "FIM completion failed: %s" (plist-get info :status))))))))
+                      (set-marker gap-end nil)
+                      (message "FIM completion failed: %s" (plist-get info :status)))))))))
 
 (provide 'gptel-fim)

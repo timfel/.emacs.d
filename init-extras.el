@@ -700,3 +700,7 @@ clobber it, and sniff the first lines of the heredoc body."
 (use-package verb
   :ensure t
   :commands (verb-mode))
+
+(use-package magit-gh
+  :ensure t
+  :after magit)

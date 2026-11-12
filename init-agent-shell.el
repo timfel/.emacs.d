@@ -105,7 +105,7 @@
                                                         (buffer-name)
                                                         default-directory)))))))
   :custom
-  (agent-shell-inhibit-system-sleep nil)
+  (agent-shell-inhibit-system-sleep t)
   (agent-shell-thought-process-expand-by-default t)
   (agent-shell-activity-group-expand-by-default 'latest)
   (agent-shell-busy-indicator-frames 'dots-round)
