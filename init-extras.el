@@ -220,7 +220,7 @@
   (magit-diff-use-indicator-faces t)
   (magit-auto-revert-tracked-only t)
   (magit-process-apply-ansi-colors t)
-  (magit-diff-fontify-hunk t)
+  (magit-diff-fontify-hunk nil)
   (magit-diff-use-indicator-faces t)
   :config
   (defvar-keymap timfel/magit-ctl-x-a-map
@@ -486,9 +486,10 @@ clobber it, and sniff the first lines of the heredoc body."
                               (face-remap-add-relative 'header-line-inactive :height 0.8)
                               (face-remap-add-relative 'default :height 0.8))))
   :config
-  (define-abbrev ruby-base-mode-abbrev-table
-    "ddd"
-    "require 'debug'; binding.break;")
+  (with-eval-after-load 'ruby-mode
+    (define-abbrev ruby-base-mode-abbrev-table
+      "ddd"
+      "require 'debug'; binding.break;"))
   ;; Snippets from https://github.com/svaante/dape/wiki
   ;; put require "debug"; binding.break for the starting point in a test block,
   ;; then run M-x dape and select rdbg-rails-test
@@ -704,3 +705,12 @@ clobber it, and sniff the first lines of the heredoc body."
 (use-package magit-gh
   :ensure t
   :after magit)
+
+(use-package amiga-cmake
+  :vc (:url "https://github.com/timfel/copperline.el" :branch "main" :rev :newest)
+  :commands (amiga-cmake-toolchain-download amiga-cmake-add-dirlocals))
+
+(use-package copperline
+  :vc (:url "https://github.com/timfel/copperline.el" :branch "main" :rev :newest)
+  :commands (copperline-download copperline copperline-debug
+             copperline-profile))

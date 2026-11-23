@@ -953,6 +953,7 @@
   :bind (("C-," . eglot-code-actions)
          ("C-S-t" . xref-find-apropos))
   :custom
+  (eglot-ignored-server-capabilities (list :documentOnTypeFormattingProvider))
   (eglot-connect-timeout 120)
   (eglot-documentation-renderer 'markdown-ts-view-mode)
   (eglot-code-action-indications nil)
