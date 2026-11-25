@@ -18,6 +18,11 @@
   (require 'org-agenda)
   (require 'org-capture)
 
+  ;; make sure the shell works
+  (let ((termux-bash "/data/data/com.termux/files/usr/bin/bash"))
+    (if (file-executable-p termux-bash)
+        (setopt shell-file-name termux-bash)))
+
   ;; Tap targets for finger use
   (tool-bar-mode 1)
   (menu-bar-mode 1)
