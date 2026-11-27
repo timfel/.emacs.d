@@ -333,7 +333,6 @@ clobber it, and sniff the first lines of the heredoc body."
   (mmm-add-mode-ext-class 'markdown-mode "\\.md$" 'md-github-code-block))
 
 (use-package tramp-rpc
-  :disabled
   :after tramp
   :vc (:url "https://github.com/ArthurHeymans/emacs-tramp-rpc"
        :rev :newest
