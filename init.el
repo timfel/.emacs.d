@@ -2,8 +2,7 @@
 (require 'package)
 (require 'warnings)
 (setq warning-minimum-level :error
-      ad-redefinition-action 'accept
-      gc-cons-threshold most-positive-fixnum)
+      ad-redefinition-action 'accept)
 
 ;; keep in sync with .githooks/compile-init.el
 (add-to-list 'package-archives '("melpa-stable" . "https://stable.melpa.org/packages/"))
@@ -124,7 +123,6 @@
 		     (lambda (buffer)
 		       (diff-buffer-with-file (buffer-file-name buffer)))
 		     "show diff between the buffer and its file"))
-  (setq read-process-output-max (* 1024 1024))
   (tool-bar-mode 0)
   (menu-bar-mode 0)
   (modifier-bar-mode 0)
@@ -268,7 +266,4 @@
                 (_ (and (file-exists-p eclipse) (not (getenv "ECLIPSE_EXE")))))
       (setenv "ECLIPSE_EXE" eclipse))
 
-  (server-start nil t)
-
-  ;; 100 MiB
-  (setq gc-cons-threshold (* 1024 1024 100)))
+  (server-start nil t))

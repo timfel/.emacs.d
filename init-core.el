@@ -174,12 +174,6 @@
   (setopt make-backup-files nil)
   (setopt recentf-auto-cleanup 300)
 
-  ;; Set Coding System to plain utf-8
-  (if (fboundp 'set-charset-priority)
-      (set-charset-priority 'unicode))
-  (prefer-coding-system 'utf-8)
-  (setopt locale-coding-system 'utf-8)
-
   ;; Create symbolic link for fonts directory from emacs dotfiles
   ;; directory.  If ~/fonts exists and fonts from user emacs directory
   ;; doesn't exist then do nothing.
