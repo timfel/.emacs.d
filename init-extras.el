@@ -614,6 +614,13 @@ clobber it, and sniff the first lines of the heredoc body."
           (copy-file downloaded difftastic-executable t t t)
           (set-file-modes difftastic-executable #o755))))))
 
+(use-package magit-difftastic
+  :ensure t
+  :after magit
+  :vc (:url "https://github.com/rschmukler/magit-difftastic" :branch "main" :rev :newest)
+  :config
+  (magit-difftastic-mode +1))
+
 (use-package jira
   :ensure t
   :functions (jira-actions-copy-issues-id-to-clipboard
