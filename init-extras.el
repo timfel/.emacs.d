@@ -524,6 +524,8 @@ clobber it, and sniff the first lines of the heredoc body."
   :ensure t
   :pin melpa
   :commands (difftastic-dired-diff difftastic-magit-diff)
+  :custom
+  (difftastic-executable (executable-find "difft"))
   :config (difftastic-bindings-mode))
 
 (use-package magit-difftastic
