@@ -617,6 +617,7 @@ clobber it, and sniff the first lines of the heredoc body."
 (use-package magit-difftastic
   :ensure t
   :after magit
+  :unless (eq system-type 'android)
   :vc (:url "https://github.com/rschmukler/magit-difftastic" :branch "main" :rev :newest)
   :config
   (magit-difftastic-mode +1))
