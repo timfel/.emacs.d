@@ -14,7 +14,11 @@
         ("gnu" . 5)
         ("melpa-stable" . 1)
         ("cselpa" . 0)))
-(setq package-install-upgrade-built-in nil)
+
+;; do not delete old packages, so i can easily revert when an upgrade breaks me
+(setopt package-install-upgrade-built-in nil
+        package-retention-policy t)
+
 (package-initialize)
 
 (require 'use-package)
