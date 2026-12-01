@@ -165,6 +165,8 @@
 ;; (load (locate-user-emacs-file "./init-lsp.el"))
 ;; extra packages around eglot
 (load (locate-user-emacs-file "./init-eglot.el"))
+;; extra packages to be online
+(load (locate-user-emacs-file "./init-online.el"))
 
 (use-package custom
   :functions (timfel/set-frame-faces)

@@ -105,6 +105,7 @@
                                                         (buffer-name)
                                                         default-directory)))))))
   :custom
+  (agent-shell-busy-submit-default-function 'agent-shell-busy-submit-steer)
   (agent-shell-inhibit-system-sleep t)
   (agent-shell-thought-process-expand-by-default t)
   (agent-shell-activity-group-expand-by-default 'latest)
