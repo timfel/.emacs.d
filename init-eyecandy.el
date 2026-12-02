@@ -9,6 +9,13 @@
   :unless (memq system-type '(android windows-nt))
   :ensure t)
 
+(use-package nerd-icons-speedbar
+  :ensure t
+  :vc (:url "https://github.com/Akane-6730/nerd-icons-speedbar" :branch "main" :rev :newest)
+  :after speedbar
+  :config
+  (nerd-icons-speedbar-mode 1))
+
 (use-package all-the-icons-completion
   :unless (memq system-type '(android windows-nt))
   :after all-the-icons

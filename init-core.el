@@ -1039,40 +1039,68 @@
   :if (>= emacs-major-version 31)
   :commands (speedbar-window)
   :custom
+  (dframe-update-speed 0.2)
   (speedbar-window-default-width 25)
   (speedbar-window-max-width 40)
   (speedbar-prefer-window t)
+  (speedbar-show-unknown-files t)
+  (speedbar-obj-do-check nil)
+  (speedbar-vc-do-check nil)
+  (speedbar-update-flag t)
+  (speedbar-directory-button-trim-method 'trim)
+  (speedbar-directory-unshown-regexp (rx bos (group (or "." "..")) eos))
   :bind
-  (("<f6>" . #'speedbar-window))
+  (("<f6>" . #'speedbar-get-focus)
+   :map speedbar-mode-map
+   ("TAB" . speedbar-toggle-line-expansion)
+   ("q" . speedbar-window)
+   ("u" . speedbar-up-directory))
   :config
-  (defun timfel-speedbar-files-line-directory (&optional depth)
-    "Return the directory associated with a Speedbar file/tag line.
-Support the bracketed file indicators emitted by Emacs 31 Speedbar."
-    (save-excursion
-      (save-match-data
-        (unless depth
-          (beginning-of-line)
-          (looking-at "^\\([0-9]+\\):")
-          (setq depth (string-to-number (match-string 1))))
-        (let ((directory nil))
-          (setq depth (1- depth))
-          (while (/= depth -1)
-            (unless (re-search-backward (format "^%d:" depth) nil t)
-              (error "Error building filename of tag"))
-            (cond
-             ((looking-at "[0-9]+:\\s-*<->\\s-+")
-              (setq directory (concat (speedbar-line-text) "/" directory)))
-             ((looking-at "[0-9]+:\\s-*\\(?:[-+?]\\|\\[[-+?]\\]\\)\\s-+")
-              (setq directory (speedbar-line-text))))
-            (setq depth (1- depth)))
-          (when (and directory
-                     (string-match (concat speedbar-indicator-regex "$")
-                                   directory))
-            (setq directory (substring directory 0 (match-beginning 0))))
-          (concat default-directory directory)))))
-  (speedbar-add-mode-functions-list
-   '("files"
-     (speedbar-line-directory . timfel-speedbar-files-line-directory))))
+  ;; Emacs 31's `speedbar-window-mode' never runs `speedbar-mode' in its buffer
+  ;; (unlike `speedbar-frame-mode'). Fix that so it runs normally.
+  (defun my-speedbar-window-ensure-mode (&rest _)
+    (unless (buffer-live-p speedbar-buffer)
+      (with-current-buffer
+          (setq speedbar-buffer (get-buffer-create speedbar--buffer-name))
+        (speedbar-mode))))
+  (advice-add 'speedbar-window-mode :before #'my-speedbar-window-ensure-mode)
+
+  ;; indent lines by a space
+  (defun my-speedbar-make-tag-line (orig-func &rest args)
+    ;; last arg is DEPTH, replace nil with 1, or add +1, then call orig-func
+    )
+  (advice-add 'speedbar-make-tag-line :around #'my-speedbar-make-tag-line)
+
+  (speedbar-add-supported-extension '(".md" ".markdown"))
+;; (defun timfel-speedbar-files-line-directory (&optional depth)
+;;     "Return the directory associated with a Speedbar file/tag line.
+;; Support the bracketed file indicators emitted by Emacs 31 Speedbar."
+;;     (save-excursion
+;;       (save-match-data
+;;         (unless depth
+;;           (beginning-of-line)
+;;           (looking-at "^\\([0-9]+\\):")
+;;           (setq depth (string-to-number (match-string 1))))
+;;         (let ((directory nil))
+;;           (setq depth (1- depth))
+;;           (while (/= depth -1)
+;;             (unless (re-search-backward (format "^%d:" depth) nil t)
+;;               (error "Error building filename of tag"))
+;;             (cond
+;;              ((looking-at "[0-9]+:\\s-*<->\\s-+")
+;;               (setq directory (concat (speedbar-line-text) "/" directory)))
+;;              ((looking-at "[0-9]+:\\s-*\\(?:[-+?]\\|\\[[-+?]\\]\\)\\s-+")
+;;               (setq directory (speedbar-line-text))))
+;;             (setq depth (1- depth)))
+;;           (when (and directory
+;;                      (string-match (concat speedbar-indicator-regex "$")
+;;                                    directory))
+;;             (setq directory (substring directory 0 (match-beginning 0))))
+;;           (concat default-directory directory)))))
+;;   (speedbar-add-mode-functions-list
+;;    '("files"
+;;      (speedbar-line-directory . timfel-speedbar-files-line-directory)))
+  )
 
 (use-package ibuffer
   :defer t

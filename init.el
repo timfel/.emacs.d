@@ -35,6 +35,7 @@
 
 (use-package emacs
   :bind (([f11] . toggle-frame-fullscreen)
+         ("<mouse-3>" . context-menu-open)
          ("M-<up>" . timfel/move-line-up)
          ("M-<down>" . timfel/move-line-down)
          ("M-q" . fill-paragraph)
