@@ -628,3 +628,8 @@ clobber it, and sniff the first lines of the heredoc body."
   :vc (:url "https://github.com/timfel/copperline.el" :branch "main" :rev :newest)
   :commands (copperline-download copperline copperline-debug
              copperline-profile))
+
+(use-package funasr
+  :vc (:url "https://github.com/timfel/funasr.el" :branch "master")
+  :bind (("C-M-s-SPC" . funasr-run))
+  :commands (funasr-run))
