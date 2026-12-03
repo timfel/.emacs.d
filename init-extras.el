@@ -340,7 +340,7 @@ clobber it, and sniff the first lines of the heredoc body."
 
 (use-package dumb-jump
   :ensure t
-  :defer 10
+  :defer 1
   :config
   (add-hook 'xref-backend-functions #'dumb-jump-xref-activate))
 
@@ -378,7 +378,7 @@ clobber it, and sniff the first lines of the heredoc body."
 
 (use-package exec-path-from-shell
   :ensure t
-  :defer 5
+  :defer 1
   :custom
   (exec-path-from-shell-shell-name
    (if (eq system-type 'windows-nt) "powershell.exe" nil))

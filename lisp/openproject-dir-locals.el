@@ -5,10 +5,10 @@
 (defvar inf-ruby-console-environment)
 
 (defcustom openproject-dev-setup
-  nil
+  t
   "Selects docker-based (t) or bare-metal setup (nil)"
-  :type '(radio (const :tag "Docker using bin/compose" t)
-                (const :tag "Bare metal setup" nil)))
+  :type '(radio (const :tag "devcontainer" t)
+                (const :tag "bare metal setup" nil)))
 
 (defun openproject-rails-console ()
   (interactive)
@@ -23,7 +23,7 @@
       (user-error "Could not find the OpenProject project root"))
     (compile
      (concat
-      (if openproject-dev-setup "compose exec -T backend-test " "")
+      (if openproject-dev-setup "devcontainer exec " "")
       (format
        "bundle exec rspec %s"
        (shell-quote-argument
@@ -32,16 +32,16 @@
 (dir-locals-set-class-variables
  'openproject-docker
  `((nil
-    (compile-command . ,(if openproject-dev-setup "bin/compose rspec " "rspec "))
+    (compile-command . ,(if openproject-dev-setup "devcontainer exec bundle exec rspec " "bundle exec rspec"))
     (ruby-indent-level . 2)
-    (ruby-shell-interpreter . ,(if openproject-dev-setup "docker" "ruby"))
+    (ruby-shell-interpreter . ,(if openproject-dev-setup "devcontainer" "bundle"))
     (ruby-shell-interpreter-args
-     . ,(if openproject-dev-setup "compose exec -T backend bundle exec ruby" ""))
+     . ,(if openproject-dev-setup "exec bundle exec ruby" "exec ruby"))
     (inf-ruby-wrapper-command
-     . ,(if openproject-dev-setup "docker compose exec -T backend %s" nil))
+     . ,(if openproject-dev-setup "devcontainer exec %s" nil))
     (rspec-use-bundler . nil)
-    (rspec-command . ,(if openproject-dev-setup "bin/compose rspec" "bundle exec rspec"))
-    (rspec-spec-command . ,(if openproject-dev-setup "bin/compose rspec %s" "bundle exec rspec %s"))
+    (rspec-command . ,(if openproject-dev-setup "devcontainer exec bundle exec rspec" "bundle exec rspec"))
+    (rspec-spec-command . ,(if openproject-dev-setup "devcontainer exec bundle exec rspec %s" "bundle exec rspec %s"))
     (rspec-use-rake-when-possible . nil))
 
    (ruby-base-mode
@@ -55,16 +55,16 @@
         (seq-uniq (append safe-local-variable-values
                           '((rspec-use-rake-when-possible)
                             (rspec-use-bundler)
-                            (ruby-shell-interpreter-args . "compose exec -T backend bundle exec ruby")
-                            (ruby-shell-interpreter-args . "")
-                            (ruby-shell-interpreter . "docker")
-                            (ruby-shell-interpreter . "ruby")
+                            (ruby-shell-interpreter-args . "exec bundle exec ruby")
+                            (ruby-shell-interpreter-args . "exec ruby")
+                            (ruby-shell-interpreter . "devcontainer")
+                            (ruby-shell-interpreter . "bundle")
                             (ruby-indent-level . 2)
-                            (inf-ruby-wrapper-command . "docker compose exec -T backend %s")
+                            (inf-ruby-wrapper-command . "devcontainer exec %s")
                             (inf-ruby-wrapper-command . nil)
-                            (rspec-command . "bin/compose rspec")
+                            (rspec-command . "devcontainer exec bundle exec rspec")
                             (rspec-command . "bundle exec rspec")
-                            (rspec-spec-command . "bin/compose rspec %s")
+                            (rspec-spec-command . "devcontainer exec bundle exec rspec %s")
                             (rspec-spec-command . "bundle exec rspec %s")))))
 
 ;; Change this to your actual checkout.

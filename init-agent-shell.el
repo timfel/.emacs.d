@@ -21,11 +21,11 @@
             :rev :newest
             :ignored-files ("tests/*")))
 
-(use-package agent-shell-nono
+(use-package agent-shell-bwrap
   :after agent-shell-utils
   :if (memq system-type '(gnu/linux darwin))
   :config
-  (agent-shell-nono-mode 1))
+  (agent-shell-bwrap-mode 1))
 
 (use-package agent-shell-context
   :after agent-shell-utils

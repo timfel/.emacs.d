@@ -931,9 +931,11 @@
 (use-package proced
   :bind (("<f8>". proced)
          :map proced-mode-map
-         ("<f8>" . quit-window))
-  :config
-  (setq proced-enable-color-flag t))
+         ("q" . (lambda () (interactive) (quit-window t)))
+         ("<f8>" . (lambda () (interactive) (quit-window t))))
+  :custom
+  (proced-filter 'emacs)
+  (proced-enable-color-flag t))
 
 (use-package repeat
   :hook
