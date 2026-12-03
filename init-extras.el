@@ -629,7 +629,7 @@ clobber it, and sniff the first lines of the heredoc body."
   :commands (copperline-download copperline copperline-debug
              copperline-profile))
 
-(use-package funasr
-  :vc (:url "https://github.com/timfel/funasr.el" :branch "master")
-  :bind (("C-M-s-SPC" . funasr-run))
-  :commands (funasr-run))
+(use-package asr
+  :vc (:url "https://github.com/timfel/asr.el" :branch "master")
+  :bind (("C-M-s-SPC" . asr-run))
+  :commands (asr-run))
