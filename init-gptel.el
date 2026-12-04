@@ -67,27 +67,14 @@
 
   ;; Backends
   (progn
-    (setq gptel-backend
-          (gptel-make-openai-oauth "OpenAI" :models gptel--openai-models))
-    (dolist (model-effort
-             '((gpt-6-terra . "high")
-               (gpt-6-luna  . "high")
-               (gpt-6.1-sol . "high")
-               (gpt-6-astra . "high")))
-      (let ((model (car model-effort))
-            (effort (cdr model-effort)))
-        (setplist
-         model
-         (plist-put (symbol-plist model)
-                    :request-params
-                    `(:reasoning (:effort ,effort))))))
-
     (setq gptel--strix
           (gptel-make-openai "llama-cpp"
             :host "strixhalo:8080"
             :protocol "http"
             :stream t
-            :key "none")))
+            :key "none"))
+    (setq gptel-backend gptel--strix)
+    (setq gptel-model "qwen3.8-flash-next-nathanw"))
 
   ;; Directives
   (setq gptel-directives
