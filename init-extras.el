@@ -469,6 +469,7 @@ clobber it, and sniff the first lines of the heredoc body."
              (string-suffix-p "cmdproxy.exe" ghostel-shell))
     (setq ghostel-shell (list ghostel-shell "/C" "powershell")))
   :custom
+  (ghostel-term "xterm-256color")
   (ghostel-readonly-fast-exit nil)
   (ghostel-max-scrollback (* 50 1024 1024)))
 
