@@ -4,12 +4,9 @@
 
 (use-package gptel
   :ensure t
-  :defines (gptel--openai-models)
-  :functions (gptel-make-openai-oauth)
   :commands (gptel)
   :pin melpa
   :custom
-  (gptel-model 'gpt-6-luna)
   (gptel-default-mode 'org-mode)
   (gptel-log-level 'info)
   (gptel-org-branching-context t)
@@ -64,17 +61,6 @@
      "*gptel buffers*"
      '((predicate . (and (boundp 'gptel-mode)
                          gptel-mode)))))
-
-  ;; Backends
-  (progn
-    (setq gptel--strix
-          (gptel-make-openai "llama-cpp"
-            :host "strixhalo:8080"
-            :protocol "http"
-            :stream t
-            :key "none"))
-    (setq gptel-backend gptel--strix)
-    (setq gptel-model "qwen3.8-flash-next-nathanw"))
 
   ;; Directives
   (setq gptel-directives
@@ -139,9 +125,19 @@
 (use-package gptel-model-updater
   :vc (:url "https://github.com/cat-emacs/gptel-model-updater")
   :after gptel
-  :custom
-  (gptel-model-updater-backends
-   '(gptel--strix)))
+  :config
+  (setq gptel--strix
+      (gptel-make-openai "llama-cpp"
+        :host "strixhalo:8080"
+        :protocol "http"
+        :stream t
+        :key "none"))
+  (setopt gptel-model-updater-backends
+          '(gptel--strix))
+  (gptel-model-updater-update-backend "llama-cpp")
+  (setopt gptel-backend gptel--strix)
+  (setopt gptel-model
+          "qwen3.8-flash-next-nathanw"))
 
 (use-package gptel-inline
   :after gptel
