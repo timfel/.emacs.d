@@ -137,12 +137,16 @@
   :commands org-download-screenshot
   :custom
   (org-download-image-org-width 200)
-  (org-download-screenshot-method (if (eq system-type 'windows-nt)
-                                      (format "%s %s"
-                                              (executable-find "python3")
-                                              (expand-file-name "~/dotfiles/bin/wslscr.py %s"))
-                                    (expand-file-name "~/bin/wslscr.py %s")))
-  (org-download-image-dir "./Screenshots/"))
+  (org-download-image-dir "./Screenshots/")
+  :config
+  (if (eq system-type 'windows-nt)
+      (setopt org-download-screenshot-method
+              (format "%s %s"
+                      (executable-find "python3")
+                      (expand-file-name "~/dotfiles/bin/wslscr.py %s")))
+    (when (executable-find "spectacle")
+      (setopt org-download-screenshot-method
+              "spectacle -br -o %s"))))
 
 (use-package ox-pandoc
   :ensure t
