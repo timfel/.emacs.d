@@ -539,7 +539,22 @@ clobber it, and sniff the first lines of the heredoc body."
   :unless (eq system-type 'android)
   :vc (:url "https://github.com/rschmukler/magit-difftastic" :branch "main" :rev :newest)
   :config
-  (magit-difftastic-mode +1))
+  (magit-difftastic-mode +1)
+  ;; Upstream only expects difftastic to skip merge commits when their combined
+  ;; diff is empty, but a merge that resolved a conflict (e.g. pi-acp bc09c2c)
+  ;; does have one.  Git ignores GIT_EXTERNAL_DIFF for combined diffs, so
+  ;; difftastic would insert the raw `diff --cc' patch as if it were its own
+  ;; side-by-side output.  Fall back to stock Magit for merge commits.
+  ;; Remove once https://github.com/rschmukler/magit-difftastic handles merges.
+  (defun timfel/magit-difftastic-skip-merge-commits (orig)
+    "Around-advice for `magit-difftastic--revision-context': nil for merge commits."
+    (unless (and (bound-and-true-p magit-buffer-revision)
+                 (= 0 (magit-git-exit-code
+                       "rev-parse" "--verify" "-q"
+                       (concat magit-buffer-revision "^{commit}^2"))))
+      (funcall orig)))
+  (advice-add 'magit-difftastic--revision-context :around
+              #'timfel/magit-difftastic-skip-merge-commits))
 
 (use-package jira
   :ensure t

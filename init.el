@@ -162,6 +162,8 @@
 (load (locate-user-emacs-file "./init-extras.el"))
 ;; gptel and my config files around it
 (load (locate-user-emacs-file "./init-gptel.el"))
+;; local FIM completion: wingman against a mise-installed llama-server
+(load (locate-user-emacs-file "./init-fim.el"))
 ;; lsp mode and associated packages
 ;; (load (locate-user-emacs-file "./init-lsp.el"))
 ;; extra packages around eglot
