@@ -934,6 +934,7 @@
          ("q" . (lambda () (interactive) (quit-window t)))
          ("<f8>" . (lambda () (interactive) (quit-window t))))
   :custom
+  (proced-tree-flag t)
   (proced-filter 'emacs)
   (proced-enable-color-flag t))
 
