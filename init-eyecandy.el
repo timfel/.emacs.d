@@ -48,25 +48,6 @@
   (doom-modeline-buffer-file ((t (:foreground "black" :weight bold))))
   (doom-modeline-buffer-modified ((t (:foreground "#444" :weight bold)))))
 
-(use-package treemacs
-  :ensure t
-  :defer t
-  :bind (("<f5>" . treemacs))
-  :config
-  (treemacs-project-follow-mode)
-  :custom
-  (treemacs-file-follow-delay 1.0)
-  (treemacs-width 45)
-  (treemacs-width-is-initially-locked t))
-
-(use-package treemacs-nerd-icons
-  :unless (or (daemonp) (display-graphic-p))
-  :functions (treemacs-load-theme)
-  :after treemacs
-  :ensure t
-  :config
-  (treemacs-load-theme "nerd-icons"))
-
 (use-package emojify
   :ensure t
   :commands emojify-insert-emoji

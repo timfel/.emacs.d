@@ -3,7 +3,6 @@
 
 (use-package term-keys
   :ensure t
-  :unless (or (daemonp) (display-graphic-p))
   :config
   (global-set-key (kbd "M-[ 1 ; 2 a") (kbd "S-<up>"))
   (global-set-key (kbd "M-[ 1 ; 2 b") (kbd "S-<down>"))
@@ -14,8 +13,6 @@
   (term-keys-mode t))
 
 (use-package kitty-graphics
-  :ensure t
-  :unless (or (daemonp) (display-graphic-p))
   :vc (:url "https://github.com/cashmeredev/kitty-graphics.el" :branch "master" :rev :newest)
   :config
   (kitty-graphics-mode 1))
