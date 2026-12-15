@@ -537,7 +537,7 @@
               ("RET" . #'icomplete-fido-ret)
               ("M-j" . #'icomplete-fido-exit)
               ("C-<return>" . #'icomplete-ret)
-              ("TAB" . #'minibuffer-complete)
+              ("TAB" . #'icomplete-force-complete)
               ("DEL" . #'icomplete-fido-backward-updir)
               ("C-d" . #'icomplete-fido-delete-char)
               ("<right>" . #'icomplete-forward-completions)
