@@ -1071,8 +1071,6 @@
         (setq-local line-spacing '(0.1 . 0.1)))))
   (advice-add 'speedbar-window-mode :before #'my-speedbar-window-ensure-mode)
 
-  (add-hook speedbar-window-mode-hook
-
   (speedbar-add-supported-extension '(".md" ".markdown")))
 
 (use-package ibuffer

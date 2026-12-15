@@ -96,6 +96,9 @@
                                                 (format "Agent shell %s finished in %s."
                                                         (buffer-name)
                                                         default-directory)))))))
+  (speedbar-timer . (lambda ()
+                      (when (eq major-mode 'agent-shell-mode)
+                        (speedbar-update-localized-contents))))
   :custom
   (agent-shell-busy-submit-default-function 'agent-shell-busy-submit-steer)
   (agent-shell-inhibit-system-sleep t)
