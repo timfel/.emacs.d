@@ -39,10 +39,12 @@
   (doom-modeline-time-icon nil)
   (doom-modeline-minor-modes t)
   (doom-modeline-bar-width 4)
+  (doom-modeline-height 20)
   (doom-modeline-hud nil)
   (doom-modeline-vcs-max-length 28)
   (doom-modeline-vcs-icon nil)
   (doom-modeline-lsp t)
+  (doom-modeline-battery t)
   (doom-modeline-buffer-file-name-style 'truncate-all)
   :custom-face
   (doom-modeline-buffer-file ((t (:foreground "black" :weight bold))))

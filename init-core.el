@@ -932,9 +932,19 @@
          :map proced-mode-map
          ("q" . (lambda () (interactive) (quit-window t)))
          ("<f8>" . (lambda () (interactive) (quit-window t))))
+  :config
+  (setopt display-buffer-alist
+          (cons '("\\*Proced\\*"
+                  display-buffer-in-side-window
+                  (reusable-frames . visible)
+                  (window-height . 0.2)
+                  (slot . 4) ;; prefer a slot far to the right
+                  (side . bottom))
+                display-buffer-alist))
   :custom
   (proced-tree-flag t)
-  (proced-filter 'emacs)
+  (proced-filter 'all-running)
+  (proced-auto-update-flag t)
   (proced-enable-color-flag t))
 
 (use-package repeat
@@ -1056,6 +1066,7 @@
    :map speedbar-mode-map
    ("TAB" . speedbar-toggle-line-expansion)
    ("q" . speedbar-window)
+   ("<f6>" . speedbar-window)
    ("u" . speedbar-up-directory)
    ("DEL" . speedbar-up-directory))
   :config
