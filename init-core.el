@@ -868,6 +868,10 @@
    '(:application tramp :protocol "podman")
    'my-podman-no-direct-async-profile)
 
+  (connection-local-set-profiles
+   '(:application tramp :protocol "docker")
+   'my-podman-no-direct-async-profile)
+
   (with-eval-after-load 'magit
     (connection-local-set-profile-variables
      'my-remote-magit-profile
