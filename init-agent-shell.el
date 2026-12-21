@@ -25,41 +25,9 @@
   :config
   (agent-shell-context-mode 1))
 
-(use-package agent-shell-fanout
-  :functions (agent-shell-fanout-default-repositories
-              timfel/agent-shell-fanout-graal-repositories)
-  :custom
-  (agent-shell-fanout-adjacent-repository-names
-   '("graal" "graal-enterprise"))
-  :config
-  (defun timfel/agent-shell-fanout-graal-repositories (repo-root)
-    "Return fan-out repositories for REPO-ROOT, preserving Graal suite siblings."
-    (let* ((repo-root (file-name-as-directory (expand-file-name repo-root)))
-           (repo-name (file-name-nondirectory (directory-file-name repo-root)))
-           (mx-dir (expand-file-name (format "mx.%s" repo-name) repo-root))
-           (agent-shell-fanout-adjacent-repository-names
-            (when (file-directory-p mx-dir)
-              agent-shell-fanout-adjacent-repository-names)))
-      (agent-shell-fanout-default-repositories repo-root)))
-  (setq agent-shell-fanout-repositories-function
-        #'timfel/agent-shell-fanout-graal-repositories)
-  :hook
-  (agent-shell-mode . hack-dir-local-variables-non-file-buffer))
-
 (use-package agent-shell-ralph
   :hook
   (agent-shell-mode . agent-shell-ralph-rate-limit-retry-mode))
-
-(use-package agent-shell-jira
-  :defines (jira-detail-mode-map jira-issues-mode-map)
-  :functions agent-shell-jira-return-dwim
-  :after agent-shell
-  :bind (:map agent-shell-mode-map
-         ("RET" . agent-shell-jira-return-dwim)
-         :map jira-detail-mode-map
-         ("C-x a i" . agent-shell-jira-issues-investigate-marked-with-agent)
-         :map jira-issues-mode-map
-         ("C-x a i" . agent-shell-jira-issues-investigate-marked-with-agent)))
 
 (use-package agent-shell-desktop
   :vc (:url "https://github.com/timfel/agent-shell-desktop.el" :branch "main" :rev :newest)
@@ -137,6 +105,9 @@
             (make-directory (file-name-directory dst) t)
             (when (file-newer-than-file-p src dst)
               (copy-file src dst t t)))))))
+
+  ;; just used to that one...
+  (defalias 'agent-shell-fanout-worktrees 'agent-shell-new-worktree-shell)
 
   (setq
    ;; pi-acp 0.0.33 defaults to pi.cmd on Windows.  The mise Pi package
