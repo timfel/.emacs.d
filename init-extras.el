@@ -652,7 +652,31 @@ clobber it, and sniff the first lines of the heredoc body."
 (use-package asr
   :vc (:url "https://github.com/timfel/asr.el" :branch "master")
   :bind (("C-M-s-SPC" . asr-run))
-  :commands (asr-run))
+  :commands (asr-run)
+  :config
+  ;; Auto-submit dictated prompts in agent-shell buffers.  Every settled
+  ;; sentence restarts the debounce (Emacs 31's `timeout-debounced-func',
+  ;; delayed by `asr-stop-on-silence'), so keeping talking keeps postponing;
+  ;; when it fires it only submits if point has not moved since the last
+  ;; sentence, leaving a grace period to move the cursor and edit.
+  (defvar timfel-asr--auto-submit-place nil
+    "Cons cell of buffer and point where the last dictated sentence landed.")
+  (defun timfel-asr--auto-submit ()
+    "Submit in the agent shell if point has not moved since the last sentence."
+    (when-let* ((place timfel-asr--auto-submit-place))
+      (setq timfel-asr--auto-submit-place nil)
+      (pcase-let ((`(,buffer . ,pos) place))
+        (when (buffer-live-p buffer)
+          (with-current-buffer buffer
+            (when (and (derived-mode-p 'agent-shell-mode)
+                       (= pos (point)))
+              (agent-shell-submit)))))))
+  (add-hook 'asr-after-insert-hook
+            (lambda ()
+              (setq timfel-asr--auto-submit-place
+                    (cons (current-buffer) (point)))))
+  (add-hook 'asr-after-insert-hook
+            (timeout-debounced-func #'timfel-asr--auto-submit 'asr-stop-on-silence)))
 
 ; Source - https://stackoverflow.com/a/55784057
 ; Posted by MattHusz
