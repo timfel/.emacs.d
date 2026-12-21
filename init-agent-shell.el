@@ -49,6 +49,7 @@
          ("C-x a b" . (lambda () (interactive) (ibuffer t "*agent buffers*" '((used-mode . agent-shell-mode)))))
          :map agent-shell-mode-map
          ("C-x x r" . agent-shell-rename-buffer)
+         ("RET" . newline)
          ("C-c RET" . agent-shell-submit)
          ("C-x a R" . agent-shell-restart)
          ("C-x a r" . agent-shell-reload))
