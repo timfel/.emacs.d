@@ -134,5 +134,5 @@
 (use-package agent-shell-dashboard
   :custom
   (agent-shell-dashboard-worktree-search-directories
-   (list user-emacs-directory "~/dev/graalpython" "~/dev/graal" "~/dev/graalos" "~/tmp" "~/tmp/workloads" "~/tmp/graalos-apps/"))
+   (list user-emacs-directory "~/dev/" "~/dotfiles"))
   :bind (("C-x a a" . agent-shell-dashboard)))
