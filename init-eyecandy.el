@@ -74,3 +74,9 @@
   :after zone
   :config
   (setq zone-programs (vconcat [zone-rainbow] zone-programs)))
+
+(use-package mdview
+  :ensure t
+  :commands (mdview mdview-file mdview-toggle mdview-mode)
+  :bind (:map markdown-ts-mode-map ("C-c C-v" . mdview-toggle)))
+
