@@ -29,6 +29,10 @@
   :hook
   (agent-shell-mode . agent-shell-ralph-rate-limit-retry-mode))
 
+(use-package agent-shell-read-aloud
+  :after agent-shell-utils
+  :commands agent-shell-read-aloud-mode)
+
 (use-package agent-shell-desktop
   :vc (:url "https://github.com/timfel/agent-shell-desktop.el" :branch "main" :rev :newest)
   :config
