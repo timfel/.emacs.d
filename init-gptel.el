@@ -137,7 +137,7 @@
   (gptel-model-updater-update-backend "llama-cpp")
   (setopt gptel-backend gptel--strix)
   (setopt gptel-model
-          "qwen3.8-flash-next-nathanw"))
+          "qwen4-35b"))
 
 (use-package gptel-inline
   :after gptel
