@@ -872,6 +872,16 @@
    '(:application tramp :protocol "docker")
    'my-podman-no-direct-async-profile)
 
+  ;; ssh direct-async normally allocates a remote pty (`ssh -t -t'); the pty
+  ;; echoes stdin back, which breaks protocols with clean stdio semantics
+  ;; (agent-shell's ACP clients). (t) keeps direct-async without the pty.
+  ;; Trade-off: remote processes get no hangup when the connection drops. see:
+  ;; https://analytical-engines.com/blog/agent-shell-over-tramp/
+  (with-eval-after-load 'tramp-sh
+    (setf (alist-get 'tramp-direct-async
+                     (cdr (assoc "ssh" tramp-methods)))
+          '(t)))
+
   (with-eval-after-load 'magit
     (connection-local-set-profile-variables
      'my-remote-magit-profile
